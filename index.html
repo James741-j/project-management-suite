@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowBoard | Project Management</title>
+    <meta name="description" content="Advanced project management suite with Kanban boards, Gantt charts, and team collaboration">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡ Flow<span>Board</span></div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">WORKSPACE</div>
+                <a href="#" class="nav-item active">📋 Board View</a>
+                <a href="#" class="nav-item" onclick="showView('list')">📄 List View</a>
+                <a href="#" class="nav-item" onclick="showView('timeline')">📅 Timeline</a>
+                <a href="#" class="nav-item">📊 Reports</a>
+                <div class="nav-section">PROJECTS</div>
+                <a href="#" class="nav-item project-link"><div class="project-dot" style="background:#7c3aed"></div> Website Redesign</a>
+                <a href="#" class="nav-item project-link"><div class="project-dot" style="background:#ec4899"></div> Mobile App</a>
+                <a href="#" class="nav-item project-link"><div class="project-dot" style="background:#06b6d4"></div> Marketing</a>
+                <div class="nav-section">TEAM</div>
+                <a href="#" class="nav-item">👥 Members (8)</a>
+                <a href="#" class="nav-item">⚙️ Settings</a>
+            </nav>
+        </aside>
+        <main class="main">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Website Redesign</h1>
+                    <div class="header-meta"><span class="status-dot"></span> Active · 12 tasks · 65% complete</div>
+                </div>
+                <div class="header-right">
+                    <div class="team-avatars">
+                        <div class="team-avatar" style="background:#7c3aed">H</div>
+                        <div class="team-avatar" style="background:#ec4899">S</div>
+                        <div class="team-avatar" style="background:#06b6d4">A</div>
+                        <div class="team-avatar" style="background:#10b981">M</div>
+                        <div class="team-avatar add">+</div>
+                    </div>
+                    <button class="btn-primary" onclick="openNewTask()">+ New Task</button>
+                    <button class="btn-icon-small">🔍</button>
+                    <button class="btn-icon-small">⋮</button>
+                </div>
+            </header>
+            <div class="progress-bar-container"><div class="progress-bar" style="width:65%"></div></div>
+            <div class="board" id="board"></div>
+            <!-- New Task Modal -->
+            <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+                <div class="modal" onclick="event.stopPropagation()">
+                    <div class="modal-header"><h3>Create New Task</h3><button onclick="closeModal()">✕</button></div>
+                    <div class="modal-body">
+                        <div class="form-group"><label>Title</label><input type="text" id="taskTitle" placeholder="Enter task title..."></div>
+                        <div class="form-group"><label>Description</label><textarea id="taskDesc" rows="3" placeholder="Describe the task..."></textarea></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Priority</label><select id="taskPriority"><option value="high">🔴 High</option><option value="medium" selected>🟡 Medium</option><option value="low">🟢 Low</option></select></div>
+                            <div class="form-group"><label>Assignee</label><select id="taskAssignee"><option>Harshin</option><option>Sarah</option><option>Alex</option><option>Mike</option></select></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Due Date</label><input type="date" id="taskDue"></div>
+                            <div class="form-group"><label>Tags</label><input type="text" id="taskTags" placeholder="design, ui"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal()">Cancel</button><button class="btn-primary" onclick="createTask()">Create Task</button></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
